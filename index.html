@@ -1,184 +1,385 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#11100e">
-<meta name="description" content="Explore the menu at GAMYAM - The Spice Kitchen. Discover delicious food and order through WhatsApp or call us.">
-<title>GAMYAM - The Spice Kitchen </title>
+  <meta name="description" content="Explore the menu at GAMYAM - The Spice Kitchen. Discover delicious food and order through WhatsApp or call us.">
+
+  <title>GAMYAM - The Spice Kitchen</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
-  <header class="navbar">
-    <a class="logo" href="#home" aria-label="GAMYAM-the spice kitchen">
-      <span class="logo-icon">G</span>
-      <span>GAMYAM<small>THE SPICE KITCHEN</small></span>
+
+<header class="navbar">
+
+  <a class="logo" href="#home" aria-label="GAMYAM - The Spice Kitchen">
+    <span class="logo-icon">G</span>
+    <span>GAMYAM<small>THE SPICE KITCHEN</small></span>
+  </a>
+
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+
+    <button class="cart-button" id="openCart" type="button" aria-label="Open shopping cart">
+      🛒 Cart <b id="cartCount">0</b>
+    </button>
+
+    <button class="mobile-menu" id="mobileMenu" type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="navLinks">☰</button>
+
+  </div>
+
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <div class="eyebrow">WELCOME TO GAMYAM - THE SPICE KITCHEN</div>
+
+      <h1>Good food.<br><span>Great moments.</span></h1>
+
+      <p>
+        From comforting soups to flavour-packed starters and noodles,
+        find something delicious for every craving.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="primary-btn" href="#menu">Explore Menu <span>→</span></a>
+        <a class="secondary-btn" href="tel:09966610100">Call Restaurant</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><strong>22</strong><small>Menu choices</small></div>
+        <div><strong>Fresh</strong><small>Made to order</small></div>
+        <div><strong>Local</strong><small>Made with care</small></div>
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+
+      <div class="hero-glow"></div>
+
+      <img
+        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&auto=format&fit=crop&q=85"
+        alt="A warm bowl of delicious soup"
+        onerror="this.onerror=null;this.src='https://placehold.co/900x700/211f1b/ffbd69?text=GAMYAM';"
+      >
+
+      <div class="floating-card">
+        <span>🍽️</span>
+        <div>
+          <b>Made for your cravings</b>
+          <small>Pick your favourites</small>
+        </div>
+      </div>
+
+      <div class="image-label">TASTE · ENJOY · REPEAT</div>
+
+    </div>
+
+  </section>
+
+  <section class="benefits" aria-label="Restaurant highlights">
+    <div><span>🔥</span> Flavour-packed food</div>
+    <div><span>🥬</span> Veg & non-veg choices</div>
+    <div><span>📲</span> Easy WhatsApp ordering</div>
+    <div><span>❤️</span> Made with care</div>
+  </section>
+
+  <section class="menu-section" id="menu">
+
+    <div class="section-heading">
+
+      <div>
+        <div class="eyebrow">WHAT ARE YOU CRAVING?</div>
+        <h2>Explore our <span>menu.</span></h2>
+        <p>Choose your favourites and add them to your cart.</p>
+      </div>
+
+      <label class="menu-search">
+        <span>⌕</span>
+        <input id="searchInput" type="search"
+          placeholder="Search dishes..."
+          autocomplete="off"
+          aria-label="Search dishes">
+      </label>
+
+    </div>
+
+    <div class="categories" role="group" aria-label="Filter menu by category">
+
+      <button class="category active" type="button"
+        data-category="All" aria-pressed="true">All Items</button>
+
+      <button class="category" type="button"
+        data-category="soups" aria-pressed="false">Soups</button>
+
+      <button class="category" type="button"
+        data-category="veg" aria-pressed="false">Veg Starters</button>
+
+      <button class="category" type="button"
+        data-category="nonveg" aria-pressed="false">Non-Veg Starters</button>
+
+      <button class="category" type="button"
+        data-category="noodles" aria-pressed="false">Noodles</button>
+
+    </div>
+
+    <p class="menu-count" id="menuCount" aria-live="polite">
+      Showing 22 dishes
+    </p>
+
+    <div class="food-grid" id="foodGrid"></div>
+
+  </section>
+
+  <section class="promo-section" id="about">
+
+    <div>
+
+      <div class="eyebrow">A LITTLE ABOUT US</div>
+
+      <h2>Great food brings <span>people together.</span></h2>
+
+      <p>
+        Whether you're stopping by for a quick bite or planning a meal
+        with friends, GAMYAM - The Spice Kitchen is here to make your
+        food moments enjoyable. Browse the menu, choose what you love,
+        and send your order directly to us on WhatsApp.
+      </p>
+
+      <a class="primary-btn" href="#menu">
+        Find your favourite <span>→</span>
+      </a>
+
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1000&auto=format&fit=crop&q=85"
+      alt="A table filled with freshly prepared food"
+      loading="lazy"
+      onerror="this.onerror=null;this.src='https://placehold.co/900x600/211f1b/ffbd69?text=Fresh+Food';"
+    >
+
+  </section>
+
+  <section class="contact-section" id="contact">
+
+    <div class="eyebrow">COME SAY HELLO</div>
+
+    <h2>Let's make your <span>next meal special.</span></h2>
+
+    <p class="contact-intro">
+      Have a question or want to place an order? Get in touch.
+    </p>
+
+    <div class="contact-grid">
+
+      <article class="contact-card">
+        <span>📍</span>
+        <h3>Visit Us</h3>
+        <p>Velgatoor, Telangana<br>505526</p>
+        <a href="https://maps.app.goo.gl/RoxdJ9Wu9BVMzSLh9?g_st=aw"
+          target="_blank" rel="noopener">Get directions ↗</a>
+      </article>
+
+      <article class="contact-card">
+        <span>📞</span>
+        <h3>Call Us</h3>
+        <p>Speak with the restaurant directly.</p>
+        <a href="tel:09966610100">099666 10100</a>
+      </article>
+
+      <article class="contact-card">
+        <span>💬</span>
+        <h3>WhatsApp</h3>
+        <p>Send your order or ask us a question.</p>
+        <a href="https://wa.me/919966610100"
+          target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+      </article>
+
+    </div>
+
+    <a class="map-btn"
+      href="https://maps.app.goo.gl/RoxdJ9Wu9BVMzSLh9?g_st=aw"
+      target="_blank" rel="noopener">
+      📍 Open location in Google Maps
     </a>
 
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#menu">Menu</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  </section>
 
-    <div class="nav-actions">
-      <button class="cart-button" id="openCart" type="button" aria-label="Open shopping cart">
-        🛒 Cart <b id="cartCount">0</b>
-      </button>
-      <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</main>
+
+<footer>
+
+  <a class="logo footer-logo" href="#home">
+    <span class="logo-icon">G</span>
+    <span>GAMYAM - THE SPICE KITCHEN
+      <small>GOOD FOOD · GOOD MOOD</small>
+    </span>
+  </a>
+
+  <p>Good food. Great moments. See you soon!</p>
+
+  <small>© <span id="year"></span> GAMYAM - The Spice Kitchen. All rights reserved.</small>
+
+</footer>
+
+<!-- CART OVERLAY -->
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- CART DRAWER -->
+
+<aside class="cart-drawer" id="cartDrawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cartTitle"
+  aria-hidden="true">
+
+  <div class="cart-header">
+
+    <div>
+      <div class="eyebrow">YOUR SELECTION</div>
+      <h2 id="cartTitle">Your Cart</h2>
     </div>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="eyebrow">WELCOME TO GAMYAM - THE SPICE KITCHEN</div>
-        <h1>Good food.<br><span>Great moments.</span></h1>
-        <p>From comforting soups to flavour-packed starters and noodles, find something delicious for every craving.</p>
-        <div class="hero-buttons">
-          <a class="primary-btn" href="#menu">Explore Menu <span aria-hidden="true">→</span></a>
-          <a class="secondary-btn" href="tel:09966610100">Call Restaurant</a>
-        </div>
-        <div class="hero-stats">
-          <div><strong>22</strong><small>Menu choices</small></div>
-          <div><strong>Fresh</strong><small>Made to order</small></div>
-          <div><strong>Local</strong><small>Made with care</small></div>
-        </div>
-      </div>
+    <button class="close-btn" id="closeCart"
+      type="button" aria-label="Close cart">✕</button>
 
-      <div class="hero-image">
-        <div class="hero-glow"></div>
-        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&auto=format&fit=crop&q=85" alt="A warm bowl of delicious soup" onerror="this.onerror=null;this.src='https://placehold.co/900x700/211f1b/ffbd69?text=NN+Restaurant';">
-        <div class="floating-card"><span>🍽️</span><div><b>Made for your cravings</b><small>Pick your favourites</small></div></div>
-        <div class="image-label">TASTE · ENJOY · REPEAT</div>
-      </div>
-    </section>
-
-    <section class="benefits" aria-label="Restaurant highlights">
-      <div><span>🔥</span> Flavour-packed food</div>
-      <div><span>🥬</span> Veg & non-veg choices</div>
-      <div><span>📲</span> Easy WhatsApp ordering</div>
-      <div><span>❤️</span> Made with care</div>
-    </section>
-
-    <section class="menu-section" id="menu">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">WHAT ARE YOU CRAVING?</div>
-          <h2>Explore our <span>menu.</span></h2>
-          <p>Choose your favourites and add them to your cart.</p>
-        </div>
-        <label class="menu-search">
-          <span aria-hidden="true">⌕</span>
-          <input id="searchInput" type="search" placeholder="Search dishes..." autocomplete="off" aria-label="Search dishes">
-        </label>
-      </div>
-
-      <div class="categories" role="group" aria-label="Filter menu by category">
-        <button class="category active" type="button" data-category="All" aria-pressed="true">All Items</button>
-        <button class="category" type="button" data-category="soups" aria-pressed="false">Soups</button>
-        <button class="category" type="button" data-category="veg" aria-pressed="false">Veg Starters</button>
-        <button class="category" type="button" data-category="nonveg" aria-pressed="false">Non-Veg Starters</button>
-        <button class="category" type="button" data-category="noodles" aria-pressed="false">Noodles</button>
-      </div>
-
-      <p class="menu-count" id="menuCount" aria-live="polite">Showing 22 dishes</p>
-      <div class="food-grid" id="foodGrid"></div>
-    </section>
-
-    <section class="promo-section" id="about">
-      <div>
-        <div class="eyebrow">A LITTLE ABOUT US</div>
-        <h2>Great food brings <span>people together.</span></h2>
-        <p>Whether you're stopping by for a quick bite or planning a meal with friends, NN Restaurant is here to make your food moments enjoyable. Browse the menu, choose what you love, and send your order directly to us on WhatsApp.</p>
-        <a class="primary-btn" href="#menu">Find your favourite <span aria-hidden="true">→</span></a>
-      </div>
-      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1000&auto=format&fit=crop&q=85" alt="A table filled with freshly prepared food" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/900x600/211f1b/ffbd69?text=Fresh+Food';">
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="eyebrow">COME SAY HELLO</div>
-      <h2>Let's make your <span>next meal special.</span></h2>
-      <p class="contact-intro">Have a question or want to place an order? Get in touch.</p>
-      <div class="contact-grid">
-        <article class="contact-card">
-          <span>📍</span><h3>Visit Us</h3>
-          <p>Velgatoor, Telangana<br>505526</p>
-          <a href="https://maps.app.goo.gl/RoxdJ9Wu9BVMzSLh9?g_st=aw" target="_blank" rel="noopener">Get directions ↗</a>
-        </article>
-        <article class="contact-card">
-          <span>📞</span><h3>Call Us</h3>
-          <p>Speak with the restaurant directly.</p>
-          <a href="tel:09966610100">099666 10100</a>
-        </article>
-        <article class="contact-card">
-          <span>💬</span><h3>WhatsApp</h3>
-          <p>Send your order or ask us a question.</p>
-          <a href="https://wa.me/919966610100" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
-        </article>
-      </div>
-      <a class="map-btn" href="https://maps.app.goo.gl/RoxdJ9Wu9BVMzSLh9?g_st=aw" target="_blank" rel="noopener">📍 Open location in Google Maps</a>
-    </section>
-  </main>
-
-  <footer>
-    <a class="logo footer-logo" href="#home"><span class="logo-icon">G</span><span>GAMYAM-the spice kitchen<small>GOOD FOOD · GOOD MOOD</small></span></a>
-    <p>Good food. Great moments. See you soon!</p>
-    <small>© <span id="year"></span> GAMYAM-the spice kitchen. All rights reserved.</small>
-  </footer>
-
-  <div class="cart-overlay" id="cartOverlay"></div>
-  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
-    <div class="cart-header">
-      <div><div class="eyebrow">YOUR SELECTION</div><h2 id="cartTitle">Your Cart</h2></div>
-      <button class="close-btn" id="closeCart" type="button" aria-label="Close cart">✕</button>
-    </div>
-    <div class="cart-items" id="cartItems" aria-live="polite"></div>
-    <div class="cart-footer">
-      <div class="total-row"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
-      <button class="checkout-btn" id="checkoutBtn" type="button">Continue to Order →</button>
-      <small>Order details will be sent to the restaurant on WhatsApp.</small>
-    </div>
-  </aside>
-
-  <div class="checkout-overlay" id="checkoutOverlay">
-    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <div class="checkout-header">
-        <div><div class="eyebrow">ALMOST THERE</div><h2 id="checkoutTitle">Your Details</h2></div>
-        <button class="close-btn" id="closeCheckout" type="button" aria-label="Close checkout">✕</button>
-      </div>
-
-      <form id="checkoutForm">
-        <label for="customerName">Your name</label>
-        <input id="customerName" name="customerName" type="text" placeholder="Enter your name" maxlength="70" required>
-
-        <label for="customerPhone">Phone number</label>
-        <input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" placeholder="Enter your phone number" pattern="[0-9+() -]{7,18}" maxlength="18" required>
-
-        <label>Order type</label>
-        <div class="order-types">
-          <label class="order-type"><input type="radio" name="orderType" value="Pickup" checked><span>🏃 Pickup</span></label>
-          <label class="order-type"><input type="radio" name="orderType" value="Delivery"><span>🛵 Delivery</span></label>
-        </div>
-
-        <div id="addressGroup" class="hidden">
-          <label for="customerAddress">Delivery address</label>
-          <textarea id="customerAddress" name="customerAddress" rows="3" maxlength="300" placeholder="Enter your complete delivery address"></textarea>
-        </div>
-
-        <label for="orderNote">Additional instructions (optional)</label>
-        <textarea id="orderNote" name="orderNote" rows="2" maxlength="300" placeholder="Any special instructions?"></textarea>
-
-        <div class="checkout-summary"><span>Order total</span><strong id="checkoutTotal">₹0</strong></div>
-        <button class="checkout-btn" type="submit">Send Order on WhatsApp ↗</button>
-        <p class="checkout-disclaimer">Your WhatsApp app or WhatsApp Web will open with your order details. The restaurant must confirm your order.</p>
-      </form>
-    </section>
   </div>
+
+  <div class="cart-items" id="cartItems" aria-live="polite"></div>
+
+  <div class="cart-footer">
+
+    <div class="total-row">
+      <span>Subtotal</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+
+    <button class="checkout-btn" id="checkoutBtn" type="button">
+      Continue to Order →
+    </button>
+
+    <small>Order details will be sent to the restaurant on WhatsApp.</small>
+
+  </div>
+
+</aside>
+
+<!-- CHECKOUT OVERLAY -->
+
+<div class="checkout-overlay" id="checkoutOverlay">
+
+  <section class="checkout-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutTitle">
+
+    <div class="checkout-header">
+
+      <div>
+        <div class="eyebrow">ALMOST THERE</div>
+        <h2 id="checkoutTitle">Your Details</h2>
+      </div>
+
+      <button class="close-btn" id="closeCheckout"
+        type="button" aria-label="Close checkout">✕</button>
+
+    </div>
+
+    <form id="checkoutForm">
+
+      <label for="customerName">Your name</label>
+      <input id="customerName" name="customerName"
+        type="text" placeholder="Enter your name"
+        maxlength="70" required>
+
+      <label for="customerPhone">Phone number</label>
+      <input id="customerPhone" name="customerPhone"
+        type="tel" inputmode="tel"
+        placeholder="Enter your phone number"
+        pattern="[0-9+() -]{7,18}"
+        maxlength="18" required>
+
+      <label>Order type</label>
+
+      <div class="order-types">
+
+        <label class="order-type">
+          <input type="radio" name="orderType" value="Pickup" checked>
+          <span>🏃 Pickup</span>
+        </label>
+
+        <label class="order-type">
+          <input type="radio" name="orderType" value="Delivery">
+          <span>🛵 Delivery</span>
+        </label>
+
+      </div>
+
+      <div id="addressGroup" class="hidden">
+
+        <label for="customerAddress">Delivery address</label>
+
+        <textarea id="customerAddress"
+          name="customerAddress"
+          rows="3"
+          maxlength="300"
+          placeholder="Enter your complete delivery address"></textarea>
+
+      </div>
+
+      <label for="orderNote">Additional instructions (optional)</label>
+
+      <textarea id="orderNote"
+        name="orderNote"
+        rows="2"
+        maxlength="300"
+        placeholder="Any special instructions?"></textarea>
+
+      <div class="checkout-summary">
+        <span>Order total</span>
+        <strong id="checkoutTotal">₹0</strong>
+      </div>
+
+      <button class="checkout-btn" type="submit">
+        Send Order on WhatsApp ↗
+      </button>
+
+      <p class="checkout-disclaimer">
+        Your WhatsApp app or WhatsApp Web will open with your order details.
+        The restaurant must confirm your order.
+      </p>
+
+    </form>
+
+  </section>
+
+</div>
+
 </body>
 </html>
